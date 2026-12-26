@@ -5,12 +5,12 @@ int enemyScore;
 int playerThrow; //1 = rock, 2 = paper, 3 = scissors
 int enemyThrow;
 int gamesWon;
-string playerName;
-string playerThrowString;
+string? playerName;
+string? playerThrowString;
 string enemyThrowString;
 Random random = new Random();
 bool validTurn = false;
-bool restart = true;
+bool restart;
 bool newPlayer = true;
 
 static void Wait(int milliseconds = 0)
@@ -22,6 +22,7 @@ Console.Clear();
 
 while (newPlayer)
 {
+    Console.Clear();
     gamesWon = 0;
     Console.ForegroundColor = ConsoleColor.White;
     Console.WriteLine("Welcome to Rock, Paper, Scissors!");
@@ -32,6 +33,8 @@ while (newPlayer)
     Console.WriteLine("Rules are best of 3. Tie throws are thrown again.");
     Wait(3000);
     Console.Clear();
+
+    restart = true;
 
     while (restart)
     {
@@ -94,7 +97,7 @@ while (newPlayer)
                     break;
             }
 
-            if (playerThrow < 4 && playerThrow > 0)
+            if (validTurn)
             {
                 enemyThrow = random.Next(1, 4);
                 switch (enemyThrow)
